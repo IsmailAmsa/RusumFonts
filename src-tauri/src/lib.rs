@@ -1,6 +1,5 @@
 تفضل الكود الكامل المعدّل لملف **`src-tauri/src/lib.rs`** — انسخه بالكامل، ثم في محرر GitHub اضغط `Ctrl+A` ثم `Ctrl+V` ثم **`Commit changes`**:
 
-```rust
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -3185,4 +3184,3 @@ fn show_main_window(app: &AppHandle) {
         }
     }
 }
-```

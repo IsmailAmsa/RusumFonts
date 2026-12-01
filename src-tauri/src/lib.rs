@@ -1,5 +1,3 @@
-تفضل الكود الكامل المعدّل لملف **`src-tauri/src/lib.rs`** — انسخه بالكامل، ثم في محرر GitHub اضغط `Ctrl+A` ثم `Ctrl+V` ثم **`Commit changes`**:
-
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -752,6 +750,7 @@ fn collect_extracted_fontshare_files(
             continue;
         }
         if path.is_dir() {
+            // Skip web-only folders so we install crisp desktop OTF/TTF files
             if name_lower == "web" || name_lower == "woff" || name_lower == "woff2" {
                 continue;
             }
@@ -847,6 +846,7 @@ fn install_fontshare_font_impl(
     let mut licenses = Vec::new();
     collect_extracted_fontshare_files(&staging_dir, &mut otfs, &mut ttfs, &mut licenses);
 
+    // Prefer OTF desktop files if available, otherwise TTF (avoids installing duplicate OTF+TTF of the same weights!)
     let chosen_fonts = if !otfs.is_empty() { otfs } else { ttfs };
     if chosen_fonts.is_empty() {
         let _ = fs::remove_dir_all(&staging_dir);

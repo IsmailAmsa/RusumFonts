@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Allow the app window to use core Tauri APIs and choose font folders.",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:allow-open"]
+}

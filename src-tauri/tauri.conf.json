@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "RUSUM FONTS",
+  "version": "0.2.0",
+  "identifier": "com.fontmasterpro.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "RUSUM FONTS — by RUSUM STUDIO",
+        "width": 1180,
+        "height": 740,
+        "minWidth": 780,
+        "minHeight": 500
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline' https://api.fontshare.com; img-src 'self' asset: data:; font-src 'self' asset: data: https://cdn.fontshare.com; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
+    "copyright": "Copyright © 2026–2027 RUSUM STUDIO. All Rights Reserved.",
+    "category": "GraphicsAndDesign",
+    "shortDescription": "Free local-first font manager by RUSUM STUDIO",
+    "longDescription": "Organize, preview, and activate Arabic & Latin fonts locally with zero subscriptions — engineered by RUSUM STUDIO."
+  }
+}

@@ -1,0 +1,77 @@
+name: Build RUSUM FONTS (macOS Universal .DMG + Windows .EXE/.MSI)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos:
+    name: Build macOS Universal (.DMG)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Rust (Apple Silicon + Intel Universal)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Install frontend dependencies
+        run: npm ci || npm install
+
+      - name: Generate macOS .icns icon from icon.png
+        run: |
+          if [ -f "src-tauri/icons/icon.png" ]; then
+            npx @tauri-apps/cli icon src-tauri/icons/icon.png
+          fi
+
+      - name: Build Universal macOS .DMG
+        run: npx tauri build --target universal-apple-darwin
+
+      - name: Upload macOS Universal .DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: RUSUM-Fonts-v0.2.0-macOS-Universal-DMG
+          path: |
+            src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz
+
+  build-windows:
+    name: Build Windows (.EXE + .MSI)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: npm ci || npm install
+
+      - name: Build Windows .EXE & .MSI
+        run: npx tauri build
+
+      - name: Upload Windows Installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: RUSUM-Fonts-v0.2.0-Windows-Installers
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi

@@ -86,6 +86,8 @@ face.
 See [docs/architecture.md](docs/architecture.md) for the architecture, data
 model, decisions, limitations, and staged implementation roadmap.
 
+## Code Signing Policy
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
 ## License & Brand Notice
 RUSUM FONTS is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.

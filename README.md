@@ -85,3 +85,8 @@ face.
 
 See [docs/architecture.md](docs/architecture.md) for the architecture, data
 model, decisions, limitations, and staged implementation roadmap.
+
+
+## License & Brand Notice
+RUSUM FONTS is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+The **Rusum Studio** name, logo (`رُسُومْ`), and brand identity assets remain the exclusive trademark of Rusum Studio (https://rusumstudio.com).
